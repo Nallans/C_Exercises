@@ -1,4 +1,3 @@
-#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -16,7 +15,7 @@ int main(void)
 
     free(pString);
     pString = NULL;
-    
+
     if(pString == NULL)
     {
         printf("Memory cleared, program exiting.\n");
@@ -35,9 +34,12 @@ char* create_string(void)
     printf("Give a string : ");
     scanf(" %49[^\n]", string);
     printf("Your string is \"%s\"\n", string);
+
     size = count_string(string);    
     printf("The size of your string is %d\n", size);
+
     allocate(size, ppString);
+
     string_copy(string, *ppString);
     printf("The newly allocated string is \"%s\"\n", *ppString);
 
