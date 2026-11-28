@@ -14,6 +14,14 @@ int main(void)
     pString = create_string();
     printf("The returned allocated string in main is \"%s\"\n",pString);
 
+    free(pString);
+    pString = NULL;
+    
+    if(pString == NULL)
+    {
+        printf("Memory cleared, program exiting.\n");
+    }
+
     return(0); 
 }
 
