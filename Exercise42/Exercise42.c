@@ -9,7 +9,10 @@ void string_copy(char* word1, char* word2);
 
 int main(void)
 {
-    create_string();
+    char* pString;
+
+    pString = create_string();
+    printf("The returned allocated string in main is \"%s\"\n",pString);
 
     return(0); 
 }
