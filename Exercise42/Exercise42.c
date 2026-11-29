@@ -27,7 +27,7 @@ int main(void)
 char* create_string(void)
 {
     char string[50];
-    char* pString = string;
+    char* pString;
     char** ppString = &pString;
     int size;
 
