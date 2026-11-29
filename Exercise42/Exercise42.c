@@ -12,7 +12,15 @@ int main(void)
     char* pString;
 
     pString = create_string();
-    printf("The returned allocated string in main is \"%s\"\n",pString);
+    if(pString == NULL)
+    {
+        printf("Error allocating memory. Exiting program");
+        return (1);
+    }
+    else
+    {
+        printf("The returned allocated string in main is \"%s\"\n",pString);
+    }
 
     free(pString);
     pString = NULL;
