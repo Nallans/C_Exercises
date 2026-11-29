@@ -1,9 +1,10 @@
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 
 char* create_string(void);
 int count_string(char* word);
-void allocate(int size, char** ppString);
+bool allocate(int size, char** ppString);
 void string_copy(char* word1, char* word2);
 
 int main(void)
@@ -38,12 +39,17 @@ char* create_string(void)
     size = count_string(string);    
     printf("The size of your string is %d\n", size);
 
-    allocate(size, ppString);
+    if(allocate(size, ppString))
+    {
+        string_copy(string, *ppString);
+        printf("The newly allocated string is \"%s\"\n", *ppString);
 
-    string_copy(string, *ppString);
-    printf("The newly allocated string is \"%s\"\n", *ppString);
-
-    return pString;
+        return pString;
+    }
+    else
+    {
+        return NULL;
+    }
 }
 
 int count_string(char* word)
@@ -58,17 +64,19 @@ int count_string(char* word)
     return count + 1;
 }
 
-void allocate(int size, char** ppString)
+bool allocate(int size, char** ppString)
 {
     *ppString = (char*)malloc(size * sizeof(char));
 
     if(*ppString == NULL)
     {
         printf("Memory allocation failed :/\n");
+        return false;
     }
     else
     {
         printf("Memory allocation successful ! :D\n");
+        return true;
     }
 }
 
