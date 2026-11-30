@@ -49,6 +49,7 @@ char* create_string(void)
         if(string[i] == 10)
         {
             printf("Stopping !\n");
+            string[i] = '\0';
             break;
         }
     }
