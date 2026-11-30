@@ -122,4 +122,13 @@ In main():
 Important: The allocated memory must remain valid after create_string() finishes executing.
 
 Think carefully about the difference between a local pointer variable and the memory it points to.
+
+Improvement challenge — Exercise 42
+Let's strengthen the ownership concept.
+
+Modify create_string() so that it can also return an empty string when the user simply presses Enter.
+
+The returned pointer must still point to valid dynamically allocated memory, and main() must be able to display and free it normally.
+
+No special treatment in main() should be necessary for an empty string.
 */
