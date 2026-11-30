@@ -41,9 +41,17 @@ char* create_string(void)
     int size;
 
     printf("Give a string : ");
-    scanf(" %49[^\n]", string);
-    printf("Your string is \"%s\"\n", string);
 
+    for(int i = 0; i < 49; i++) // Capping with 48 because indexes start at 0
+    {
+        string[i] = getchar();
+
+        if(string[i] == 10)
+        {
+            printf("Stopping !\n");
+            break;
+        }
+    }
     size = count_string(string);    
     printf("The size of your string is %d\n", size);
 
