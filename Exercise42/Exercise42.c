@@ -52,6 +52,10 @@ char* create_string(void)
             string[i] = '\0';
             break;
         }
+        if(i == 48)
+        {
+            string[49] = '\0';
+        }
     }
     size = count_string(string);    
     printf("The size of your string is %d\n", size);
