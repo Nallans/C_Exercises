@@ -39,13 +39,24 @@ char* create_string(void)
     char* pString;
     char** ppString = &pString;
     int size;
+    int current_character;
 
     printf("Give a string : ");
 
     for(int i = 0; i < 49; i++) // Capping with 48 because indexes start at 0
     {
-        if((string[i] = getchar())!= EOF)
+        current_character = getchar();
+
+        if(current_character == EOF)
         {
+            printf("End of file error :/\n");
+            string[i] = '\0';
+            break;
+        }
+        else
+        {
+            string[i] = current_character;
+            
             if(string[i] == 10)
             {
                 printf("Stopping !\n");
@@ -56,12 +67,6 @@ char* create_string(void)
             {
                 string[49] = '\0';
             }
-        }
-        else
-        {
-            printf("End Of File error ! :/\n");
-            string[i] = '\0';
-            break;
         }
     }
     size = count_string(string);    
