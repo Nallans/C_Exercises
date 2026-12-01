@@ -44,17 +44,24 @@ char* create_string(void)
 
     for(int i = 0; i < 49; i++) // Capping with 48 because indexes start at 0
     {
-        string[i] = getchar();
-
-        if(string[i] == 10)
+        if((string[i] = getchar())!= EOF)
         {
-            printf("Stopping !\n");
+            if(string[i] == 10)
+            {
+                printf("Stopping !\n");
+                string[i] = '\0';
+                break;
+            }
+            if(i == 48)
+            {
+                string[49] = '\0';
+            }
+        }
+        else
+        {
+            printf("End Of File error ! :/\n");
             string[i] = '\0';
             break;
-        }
-        if(i == 48)
-        {
-            string[49] = '\0';
         }
     }
     size = count_string(string);    
