@@ -1,15 +1,38 @@
+#include <stdbool.h>
 #include <stdlib.h>
 #include <stdio.h>
+
+bool allocate(int size, char** ppString);
 
 int main(void)
 {
     char string[30];
+    /* char* pString;
+    char** ppString = &pString;
+    int word_size; */
 
     printf("Write a string : ");
     scanf(" %s", string);
     printf("Your string is : \"%s\"\n", string);
+    //allocate(size, ppString);
 
     return(0);
+}
+
+bool allocate(int size, char** ppString)
+{
+    *ppString = malloc(size * sizeof(char));
+
+    if(*ppString == NULL)
+    {
+        printf("Memory allocation failed :/\n");
+        return false;
+    }
+    else
+    {
+        printf("Memory allocation successful :D\n");
+        return true;
+    }
 }
 
 /*
