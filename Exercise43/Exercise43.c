@@ -2,18 +2,21 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+int count_word(char* word);
 bool allocate(int size, char** ppString);
 
 int main(void)
 {
     char string[30];
     /* char* pString;
-    char** ppString = &pString;
-    int word_size; */
+    char** ppString = &pString; */
+    int word_size;
 
     printf("Write a string : ");
-    scanf(" %s", string);
+    scanf(" %29s", string);
     printf("Your string is : \"%s\"\n", string);
+    word_size = count_word(string);
+    printf("Word size : %d letters\n", word_size);
     //allocate(size, ppString);
 
     return(0);
@@ -33,6 +36,18 @@ bool allocate(int size, char** ppString)
         printf("Memory allocation successful :D\n");
         return true;
     }
+}
+
+int count_word(char* word)
+{
+    int count = 0;
+
+    while(word[count] != '\0')
+    {
+        count++;
+    }
+
+    return count;
 }
 
 /*
