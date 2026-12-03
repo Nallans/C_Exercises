@@ -1,3 +1,17 @@
+#include <stdlib.h>
+#include <stdio.h>
+
+int main(void)
+{
+    char string[30];
+
+    printf("Write a string : ");
+    scanf(" %s", string);
+    printf("Your string is : \"%s\"\n", string);
+
+    return(0);
+}
+
 /*
 Exercise 43 — Dynamic Array of Strings
 Objective: Manage multiple independent allocations through an array of pointers.
