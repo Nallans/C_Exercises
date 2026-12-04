@@ -8,8 +8,8 @@ bool allocate(int size, char** ppString);
 int main(void)
 {
     char string[30];
-    /* char* pString;
-    char** ppString = &pString; */
+    char* pString;
+    char** ppString = &pString;
     int word_size;
 
     printf("Write a string : ");
@@ -17,7 +17,7 @@ int main(void)
     printf("Your string is : \"%s\"\n", string);
     word_size = count_word(string);
     printf("Word size : %d letters\n", word_size);
-    //allocate(size, ppString);
+    allocate(word_size, ppString);
 
     return(0);
 }
@@ -47,7 +47,7 @@ int count_word(char* word)
         count++;
     }
 
-    return count;
+    return count + 1; // Adding space for terminating character
 }
 
 /*
