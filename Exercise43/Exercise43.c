@@ -4,6 +4,7 @@
 
 int count_word(char* word);
 bool allocate(int size, char** ppString);
+void string_copy(char* word1, char* word2);
 
 int main(void)
 {
@@ -18,6 +19,8 @@ int main(void)
     word_size = count_word(string);
     printf("Word size : %d letters\n", word_size);
     allocate(word_size, ppString);
+    string_copy(string, *ppString);
+    printf("The newly allocated and copied string is \"%s\"\n", *ppString);
 
     return(0);
 }
@@ -48,6 +51,19 @@ int count_word(char* word)
     }
 
     return count + 1; // Adding space for terminating character
+}
+
+void string_copy(char* word1, char* word2)
+{
+    int count = 0; 
+
+    while(word1[count] != '\0')
+    {
+        word2[count] = word1[count];
+        count++;
+    }
+    
+    word2[count] = '\0';
 }
 
 /*
