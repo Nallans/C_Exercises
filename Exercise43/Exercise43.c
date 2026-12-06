@@ -10,9 +10,12 @@ int main(void)
 {
     char string[30];
     char* pString;
+    char* pList;
     char** ppString = &pString;
-    int word_size;
+    char** ppList = &pList;
+    int word_size, list_size = 2;
 
+    allocate(list_size, ppList);
     printf("Write a string : ");
     scanf(" %29s", string);
     printf("Your string is : \"%s\"\n", string);
