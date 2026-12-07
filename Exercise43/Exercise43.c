@@ -7,10 +7,11 @@ bool allocate(int size, char** pPointer);
 int main(void)
 {
     int size = 2;
-    char* pString;
-    char** ppString = &pString;
+    char* pArray;
+    char** ppArray = &pArray;
 
-    allocate(size, ppString);
+    allocate(size, ppArray);
+    printf("Adress of string array : %p\n", pArray);
 
     return(0);
 }
