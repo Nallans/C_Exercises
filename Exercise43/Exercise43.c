@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-bool allocate(int size, char** ppString);
+bool allocate(int size, char** pPointer);
 
 int main(void)
 {
@@ -15,11 +15,11 @@ int main(void)
     return(0);
 }
 
-bool allocate(int size, char** ppString)
+bool allocate(int size, char** pPointer)
 {
-    *ppString = malloc(size * sizeof(char));
+    *pPointer = malloc(size * sizeof(char));
 
-    if(*ppString == NULL)
+    if(*pPointer == NULL)
     {
         printf("Memory allocation failed :/\n");
         return false;
