@@ -2,28 +2,15 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-int count_word(char* word);
 bool allocate(int size, char** ppString);
-void string_copy(char* word1, char* word2);
 
 int main(void)
 {
-    char string[30];
+    int size = 2;
     char* pString;
-    char* pList;
     char** ppString = &pString;
-    char** ppList = &pList;
-    int word_size, list_size = 2;
 
-    allocate(list_size, ppList);
-    printf("Write a string : ");
-    scanf(" %29s", string);
-    printf("Your string is : \"%s\"\n", string);
-    word_size = count_word(string);
-    printf("Word size : %d letters\n", word_size);
-    allocate(word_size, ppString);
-    string_copy(string, *ppString);
-    printf("The newly allocated and copied string is \"%s\"\n", *ppString);
+    allocate(size, ppString);
 
     return(0);
 }
@@ -39,34 +26,9 @@ bool allocate(int size, char** ppString)
     }
     else
     {
-        printf("Memory allocation successful :D\n");
+        printf("Memory allocation successful ! :D\n");
         return true;
     }
-}
-
-int count_word(char* word)
-{
-    int count = 0;
-
-    while(word[count] != '\0')
-    {
-        count++;
-    }
-
-    return count + 1; // Adding space for terminating character
-}
-
-void string_copy(char* word1, char* word2)
-{
-    int count = 0; 
-
-    while(word1[count] != '\0')
-    {
-        word2[count] = word1[count];
-        count++;
-    }
-    
-    word2[count] = '\0';
 }
 
 /*
