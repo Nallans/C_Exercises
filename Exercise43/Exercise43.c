@@ -12,6 +12,7 @@ int main(void)
 
     allocate(size, ppArray);
     printf("Adress of string array : %p\n", pArray);
+    printf("Adress of pArray first memory : %p\n",(pArray + 0));
 
     return(0);
 }
