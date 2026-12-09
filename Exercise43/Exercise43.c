@@ -29,6 +29,8 @@ int main(void)
     allocate(word_size, ppWord);
     string_copy(word, pWord);
     printf("Newly allocated and copied word : %s\n", pWord);
+    *(ppArray + 0) = pWord;
+    printf("Newly allocated word accessed through pArray : %s\n", *(ppArray + 0));
     
     return(0);
 }    
