@@ -10,6 +10,8 @@ int main(void)
     int size = 2;
     char* pArray;
     char** ppArray = &pArray;
+    char* pWord;
+    char** ppWord = &pWord;
     int word_size = 0;
     char word[30];
 
@@ -22,6 +24,7 @@ int main(void)
     word_size = count_string(word);
     printf( "Your word is \"%s\", its size counting terminating character is %d\n",
             word, word_size);
+    allocate(word_size, ppWord);
     
     return(0);
 }    
