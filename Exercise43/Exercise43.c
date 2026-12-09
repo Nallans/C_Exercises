@@ -3,19 +3,28 @@
 #include <stdio.h>
 
 bool allocate(int size, char** pPointer);
+int count_string(char* word);
 
 int main(void)
 {
     int size = 2;
     char* pArray;
     char** ppArray = &pArray;
+    int word_size = 0;
+    char word[30];
 
     allocate(size, ppArray);
     printf("Adress of string array : %p\n", pArray);
     printf("Adress of pArray first memory : %p\n",(pArray + 0));
 
+    printf("Give me a word : ");
+    scanf("%29s", word);
+    word_size = count_string(word);
+    printf( "Your word is \"%s\", its size counting terminating character is %d\n",
+            word, word_size);
+    
     return(0);
-}
+}    
 
 bool allocate(int size, char** pPointer)
 {
@@ -31,6 +40,18 @@ bool allocate(int size, char** pPointer)
         printf("Memory allocation successful ! :D\n");
         return true;
     }
+}
+
+int count_string(char* word)
+{
+    int count = 0;
+
+    while(word[count] != '\0')
+    {
+        count++;
+    }
+    
+    return count + 1;
 }
 
 /*
