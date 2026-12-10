@@ -5,6 +5,7 @@
 bool allocate(int size, char** pPointer);
 int count_string(char* word);
 void string_copy(char* word1, char* word2);
+void get_word(char* word, int word_size);
 
 int main(void)
 {
@@ -20,11 +21,7 @@ int main(void)
     printf("Adress of string array : %p\n", pArray);
     printf("Adress of pArray first memory : %p\n",(pArray + 0));
 
-    printf("Give me a word : ");
-    scanf("%29s", word);
-    word_size = count_string(word);
-    printf( "Your word is \"%s\", its size counting terminating character is %d\n",
-            word, word_size);
+    get_word(word, word_size);
 
     allocate(word_size, ppWord);
     string_copy(word, pWord);
@@ -74,6 +71,17 @@ void string_copy(char* word1, char* word2)
     }
 
     word2[count] = '\0';
+}
+
+void get_word(char* word, int word_size)
+{
+    printf("Give me a word : ");
+    scanf("%29s", word);
+
+    word_size = count_string(word);
+
+    printf( "Your word is \"%s\", its size counting terminating character is %d\n",
+            word, word_size);
 }
 
 /*
