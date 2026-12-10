@@ -6,6 +6,7 @@ bool allocate(int size, char** pPointer);
 int count_string(char* word);
 void string_copy(char* word1, char* word2);
 void get_word(char* word, int word_size, int* word_count);
+void create_word(int size, char** pPointer, char* word, char** ppArray);
 
 int main(void)
 {
@@ -94,6 +95,11 @@ void get_word(char* word, int word_size, int* word_count)
             word, word_size);
 
     *word_count += 1;
+}
+
+void create_word(int size, char** pPointer, char* word, char** ppArray)
+{
+
 }
 
 /*
