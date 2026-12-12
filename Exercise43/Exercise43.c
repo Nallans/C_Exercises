@@ -26,18 +26,17 @@ int main(void)
     allocate(word_size, ppWord);
     string_copy(word, pWord);
 
-    printf("Newly allocated and copied word : %s\n", pWord);
-    *(ppArray + word_count) = pWord;
-    printf("Newly allocated word accessed through pArray : %s\n", *(ppArray + word_count));
-
     get_word(word, word_size, &word_count);
 
     allocate(word_size, ppWord);
     string_copy(word, pWord);
 
-    printf("Newly allocated and copied word : %s\n", pWord);
-    *(ppArray + word_count) = pWord;
-    printf("Newly allocated word accessed through pArray : %s\n", *(ppArray + word_count));
+    for(int i = 0; i < size; i++)
+    {
+        printf("Newly allocated and copied word : %s\n", pWord);
+        *(ppArray + i) = pWord;
+        printf("Newly allocated word accessed through pArray : %s\n", *(ppArray + i));
+    }
 
     for(int i = 0; i < size; i++)
     {
