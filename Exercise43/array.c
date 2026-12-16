@@ -18,8 +18,10 @@ int main(void)
     printf("%s\n", word2);
 
     allocate(size, ppArray);
-    printf("Address of ppArray 0 : %p\n", *(ppArray + 0));
-    printf("Address of ppArray 1 : %p\n", *(ppArray + 1));
+    printf("Address of pArray 0 : %p\n", *(ppArray + 0));
+    printf("Address of pArray 1 : %p\n", *(ppArray + 1));
+    printf("Address of ppArray 0 : %p\n", (ppArray + 0));
+    printf("Address of ppArray 1 : %p\n", (ppArray + 1));
 
     return(0);
 }
