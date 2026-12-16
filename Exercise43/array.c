@@ -3,6 +3,7 @@
 #include <stdlib.h>
 
 bool allocate(int size, char** ppPointer);
+void display_addresses(int size, char** ppPointer);
 
 int main(void)
 {
@@ -18,10 +19,7 @@ int main(void)
     printf("%s\n", word2);
 
     allocate(size, ppArray);
-    printf("Address of pArray 0 : %p\n", *(ppArray + 0));
-    printf("Address of pArray 1 : %p\n", *(ppArray + 1));
-    printf("Address of ppArray 0 : %p\n", (ppArray + 0));
-    printf("Address of ppArray 1 : %p\n", (ppArray + 1));
+    display_addresses(size, ppArray);
 
     return(0);
 }
@@ -39,5 +37,14 @@ bool allocate(int size, char** ppPointer)
     {
         printf("Memory allocation successful ! :D\n");
         return true;
+    }
+}
+
+void display_addresses(int size, char** ppPointer)
+{
+    for(int i = 0; i < size; i++)
+    {
+        printf("Address of pPointer %d : %p\n", i, *(ppPointer + i));
+        printf("Address of ppPointer %d : %p\n", i, (ppPointer + i));
     }
 }
