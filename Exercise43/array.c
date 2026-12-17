@@ -9,8 +9,6 @@ int main(void)
 {
     char word1[] = "Hello";
     char word2[] = "World !";
-    // char* pWord1 = &word1;
-    // char* pWord2 = &word2;
     char* pArray;
     char** ppArray = &pArray;
     int size = 2;
@@ -20,6 +18,15 @@ int main(void)
 
     allocate(size, ppArray);
     display_addresses(size, ppArray);
+
+    *(ppArray + 0) = word1;
+    *(ppArray + 1) = word2;
+
+    printf("\n");
+    display_addresses(size, ppArray);
+
+    printf("%s\n", *(ppArray + 0));
+    printf("%s\n", *(ppArray + 1));
 
     return(0);
 }
