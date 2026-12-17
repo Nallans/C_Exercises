@@ -1,3 +1,17 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void)
+{
+    char word1[] = "Hello";
+    char word2[] = "World";
+
+    printf("%s\n", word1);
+    printf("%s\n", word2);
+
+    return(0);
+}
+
 /*
 Exercise 43.1 — Understanding an array of pointers
 Concept 1
