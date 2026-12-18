@@ -5,9 +5,16 @@ int main(void)
 {
     char word1[] = "Hello";
     char word2[] = "World";
+    char* pointers[2];
 
     printf("%s\n", word1);
     printf("%s\n", word2);
+
+    pointers[0] = word1;
+    pointers[1] = word2;
+
+    printf("%s\n", pointers[0]);
+    printf("%s\n", pointers[1]);
 
     return(0);
 }
