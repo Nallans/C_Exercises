@@ -16,6 +16,9 @@ int main(void)
     printf("%s\n", pointers[0]);
     printf("%s\n", pointers[1]);
 
+    printf("%c\n", pointers[0][0]);
+    printf("%c\n", pointers[1][0]);
+
     return(0);
 }
 
