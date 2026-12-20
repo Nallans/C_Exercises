@@ -1,3 +1,16 @@
+#include <stdio.h>
+
+int main(void)
+{
+    char word1[] = "Hello";
+    char word2[] = "World !";
+
+    printf("%s ", word1);
+    printf("%s\n", word2);
+
+    return(0);
+}
+
 /*
 Exercise 43.2 — Dynamically allocating the pointer array
 Concept 2
