@@ -17,6 +17,12 @@ int main(void)
 
     allocate(size, ppArray);
 
+    *(ppArray + 0) = word1;
+    *(ppArray + 1) = word2;
+
+    printf("%s ", word1);
+    printf("%s\n", word2);
+
     return(0);
 }
 
