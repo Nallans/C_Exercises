@@ -9,8 +9,8 @@ int main(void)
     char word1[] = "Hello";
     char word2[] = "World !";
     int size = 2;
-    char* pArray;
-    char** ppArray = &pArray;
+    char* pArray[size];
+    char** ppArray = &pArray[0];
 
     printf("%s ", word1);
     printf("%s\n", word2);
