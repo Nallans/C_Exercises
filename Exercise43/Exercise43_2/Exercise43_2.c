@@ -20,8 +20,8 @@ int main(void)
     *(ppArray + 0) = word1;
     *(ppArray + 1) = word2;
 
-    printf("%s ", word1);
-    printf("%s\n", word2);
+    printf("%s ", *(ppArray + 0));
+    printf("%s\n", *(ppArray + 1));
 
     return(0);
 }
