@@ -1,3 +1,37 @@
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+int count_string(char* word);
+
+int main(void)
+{
+    char word[] = "Programming";
+    // char* pArray;
+    // char** ppArray = &pArray;
+    int size;
+
+    printf("%s\n", word);
+    
+    size = count_string(word);
+    printf("Word size counting terminating character : %d\n", size);
+    
+    return(0);
+}
+
+int count_string(char* word)
+{
+    int count = 0;
+
+    while(word[count] != '\0')
+    {
+        count++;
+    }
+    count++;
+
+    return count;
+}
+
 /*
 Exercise 43.3 — One pointer, one dynamic string
 Concept 3
