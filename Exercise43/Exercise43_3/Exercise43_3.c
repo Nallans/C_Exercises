@@ -3,18 +3,21 @@
 #include <stdlib.h>
 
 int count_string(char* word);
+void allocate(int size, char** ppArray);
 
 int main(void)
 {
     char word[] = "Programming";
-    // char* pArray;
-    // char** ppArray = &pArray;
+    char* pArray;
+    char** ppArray = &pArray;
     int size;
 
     printf("%s\n", word);
     
     size = count_string(word);
     printf("Word size counting terminating character : %d\n", size);
+
+    allocate(size, ppArray);
     
     return(0);
 }
@@ -30,6 +33,20 @@ int count_string(char* word)
     count++;
 
     return count;
+}
+
+void allocate(int size, char** ppArray)
+{
+    *ppArray = malloc(size * sizeof(char));
+
+    if(*ppArray == NULL)
+    {
+        printf("Memory allocation failed :/\n");
+    }
+    else
+    {
+        printf("Memory allocation successful :D\n");
+    }
 }
 
 /*
