@@ -4,6 +4,7 @@
 
 int count_string(char* word);
 void allocate(int size, char** ppArray);
+void string_copy(char* word1, char* word2);
 
 int main(void)
 {
@@ -18,6 +19,12 @@ int main(void)
     printf("Word size counting terminating character : %d\n", size);
 
     allocate(size, ppArray);
+    string_copy(word, *ppArray);
+    
+    printf("Allocated and copied word : %s\n", *ppArray);
+
+    free(*ppArray);
+    *ppArray = NULL;
     
     return(0);
 }
@@ -47,6 +54,17 @@ void allocate(int size, char** ppArray)
     {
         printf("Memory allocation successful :D\n");
     }
+}
+void string_copy(char* word1, char* word2)
+{
+    int count = 0;
+
+    while(word1[count] != '\0')
+    {
+        word2[count] = word1[count];
+        count++;
+    }
+    word2[count] = '\0';
 }
 
 /*
