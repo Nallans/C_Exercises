@@ -79,4 +79,11 @@ Requirements:
 4. Display it.
 5. Free the allocation.
 Goal: Revisit Exercise 41, but pay attention to the pointer that will eventually occupy an element of our array.
+
+Improvement challenge :
+
+Modify allocate() so that it returns a bool:
+- Return true if allocation succeeds.
+- Return false if allocation fails.
+- In main(), only call string_copy() and display the allocated string if allocation succeeds.
 */
