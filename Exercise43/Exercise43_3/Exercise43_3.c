@@ -3,7 +3,7 @@
 #include <stdlib.h>
 
 int count_string(char* word);
-void allocate(int size, char** ppArray);
+bool allocate(int size, char** ppArray);
 void string_copy(char* word1, char* word2);
 
 int main(void)
@@ -18,13 +18,15 @@ int main(void)
     size = count_string(word);
     printf("Word size counting terminating character : %d\n", size);
 
-    allocate(size, ppArray);
-    string_copy(word, *ppArray);
-    
-    printf("Allocated and copied word : %s\n", *ppArray);
+    if(allocate(size, ppArray))
+    {
+        string_copy(word, *ppArray);
+        
+        printf("Allocated and copied word : %s\n", *ppArray);
 
-    free(*ppArray);
-    *ppArray = NULL;
+        free(*ppArray);
+        *ppArray = NULL;
+    }
     
     return(0);
 }
@@ -42,17 +44,19 @@ int count_string(char* word)
     return count;
 }
 
-void allocate(int size, char** ppArray)
+bool allocate(int size, char** ppArray)
 {
     *ppArray = malloc(size * sizeof(char));
 
     if(*ppArray == NULL)
     {
         printf("Memory allocation failed :/\n");
+        return false;
     }
     else
     {
         printf("Memory allocation successful :D\n");
+        return true;
     }
 }
 void string_copy(char* word1, char* word2)
