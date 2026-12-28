@@ -1,3 +1,38 @@
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+bool allocate(int size, char** ppPointer);
+
+int main(void)
+{
+    char word[] = "Programming";
+    char* pWord1;
+    char** ppWord1 = &pWord1;
+
+    printf("%s\n", word);
+
+    allocate(4, ppWord1);
+
+    return(0);
+}
+
+bool allocate(int size, char** ppPointer)
+{
+    *ppPointer = malloc(size * sizeof(char));
+
+    if(*ppPointer == NULL)
+    {
+        printf("Memory allocation failed :/\n");
+        return false;
+    }
+    else
+    {
+        printf("Memory allocation successful ! :D\n");
+        return true;
+    }
+}
+
 /*
 Exercise 43.4 — Combining both allocations
 Concept 4
