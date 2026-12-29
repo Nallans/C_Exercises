@@ -14,9 +14,22 @@ int main(void)
 
     printf("%s %s\n", word1, word2);
 
-    allocate(size, ppArray);
+    if(allocate(size, ppArray))
+    {
+        *(ppArray + 0) = word1;
+        *(ppArray + 1) = word2;
 
-    return(0);
+        printf( "%p\n"
+                "%p\n",
+                *(ppArray + 0), *(ppArray + 1));
+        printf( "%s\n"
+                "%s\n",
+                *(ppArray + 0), *(ppArray + 1));
+    }
+    else
+    {
+        return(1);
+    }
 }
 
 bool allocate(int size, char** ppPointer)
