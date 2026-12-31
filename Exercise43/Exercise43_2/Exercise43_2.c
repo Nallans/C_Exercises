@@ -16,8 +16,8 @@ int main(void)
 
     if(allocate(size, ppArray))
     {
-        *(ppArray + 0) = word1;
-        *(ppArray + 1) = word2;
+        *(ppArray + 0) = &word1[0];
+        *(ppArray + 1) = &word2[1];
 
         printf( "%p\n"
                 "%p\n",
@@ -34,18 +34,23 @@ int main(void)
 
 bool allocate(int size, char** ppPointer)
 {
-    *ppPointer = malloc(size * sizeof(char*));
+    bool is_allocated = false;
 
-    if(*ppPointer == NULL)
+    for(int i = 0; i < size; i++)
     {
-        printf("Memory allocation failed :/\n");
-        return false;
+        *(ppPointer + i) = malloc(sizeof(char*));
+
+        if(*ppPointer == NULL)
+        {
+            printf("Memory allocation failed :/\n");
+        }
+        else
+        {
+            printf("Memory allocation successful :D\n");
+            is_allocated = true;
+        }
     }
-    else
-    {
-        printf("Memory allocation successful :D\n");
-        return true;
-    }
+        return is_allocated;
 }
 
 /*
